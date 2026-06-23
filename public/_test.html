@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>PSV test</title></head>
+<body>
+<div id="r"></div>
+<script>
+window.addEventListener('error', e => {
+  document.getElementById('r').innerText += 'ERR: ' + e.message + ' @ ' + e.filename + ':' + e.lineno + '\n';
+});
+window.addEventListener('unhandledrejection', e => {
+  document.getElementById('r').innerText += 'REJECT: ' + (e.reason && e.reason.message || e.reason) + '\n';
+});
+</script>
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/uevent.js"></script>
+<script>
+document.getElementById('r').innerText += 'THREE=' + (typeof THREE) + ' uEvent=' + (typeof uEvent) + '\n';
+</script>
+<script src="/vendor/psv.js"></script>
+<script>
+document.getElementById('r').innerText += 'PSV.Viewer=' + (PhotoSphereViewer && typeof PhotoSphereViewer.Viewer) + '\n';
+document.getElementById('r').innerText += 'PSV keys: ' + Object.keys(PhotoSphereViewer || {}).join(',') + '\n';
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>场景管理 - VR 全景后台</title>
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <h1>VR 全景 - 场景管理</h1>
+    <div class="admin-header-right">
+      <a href="/" target="_blank" class="btn-secondary" style="text-decoration:none;line-height:1.5;">查看前台 →</a>
+      <span class="admin-username" id="admin-username">-</span>
+      <button id="btn-logout" class="btn-secondary btn-danger">退出登录</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="toolbar">
+      <button id="btn-new-scene" class="btn-primary">+ 上传新场景</button>
+      <span class="spacer"></span>
+      <span class="admin-username" id="scene-count" style="color:#6b7280;font-size:13px;"></span>
+    </div>
+
+    <div id="scene-grid" class="scene-grid"></div>
+    <div id="empty-state" class="empty-state hidden">
+      <h2>还没有任何场景</h2>
+      <p>点击上方「上传新场景」开始添加你的第一个 VR 全景</p>
+    </div>
+  </main>
+
+  <!-- 上传 / 编辑 Modal -->
+  <div id="scene-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">上传新场景</h2>
+        <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+      </div>
+      <form id="scene-form">
+        <div class="modal-body">
+          <input type="hidden" id="scene-id" />
+
+          <div class="form-group">
+            <label for="scene-name">场景名称 <span style="color:#dc2626;">*</span></label>
+            <input id="scene-name" name="name" type="text" required maxlength="100" placeholder="例如: 客厅 / 大堂 / 房间 A" />
+          </div>
+
+          <div class="form-group">
+            <label for="scene-description">场景描述</label>
+            <textarea id="scene-description" name="description" maxlength="500" placeholder="可选: 简短描述这个场景"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>全景图 <span style="color:#dc2626;" id="image-required-marker">*</span></label>
+            <div class="upload-area" id="upload-area">
+              <div class="upload-area-text">
+                <strong>点击选择图片</strong> 或拖拽到此处<br />
+                支持 jpg / png / webp，最大 50MB
+              </div>
+              <input type="file" id="scene-image" name="image" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+            </div>
+            <img id="upload-preview" class="upload-preview hidden" alt="预览" />
+            <div id="upload-filename" class="upload-filename hidden"></div>
+            <div id="upload-error" class="upload-error hidden"></div>
+            <div id="image-hint" class="upload-filename" style="color:#9ca3af;">编辑模式下, 留空表示不更换图片</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btn-cancel">取消</button>
+          <button type="submit" class="btn-primary" id="btn-save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <div id="loading-overlay" class="loading-overlay hidden"><div class="spinner"></div></div>
+
+  <script src="/admin/js/scenes.js"></script>
+</body>
+</html>

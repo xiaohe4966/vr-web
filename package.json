@@ -1,0 +1,16 @@
+{
+  "name": "vr-web",
+  "version": "1.0.0",
+  "description": "VR 全景项目 - 上传照片生成可在浏览器查看的 VR 全景场景，支持多场景跳转",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node server/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "express-session": "^1.18.0",
+    "bcryptjs": "^2.4.3"
+  }
+}

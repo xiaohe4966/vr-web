@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR 全景浏览</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- 场景选择器 -->
+  <div id="scene-selector" class="scene-selector hidden">
+    <div class="scene-selector-box">
+      <h2>选择场景</h2>
+      <div id="scene-list" class="scene-list"></div>
+      <button id="scene-selector-close" class="btn-secondary">关闭</button>
+    </div>
+  </div>
+
+  <!-- 顶部信息栏 -->
+  <div id="topbar" class="topbar">
+    <div id="scene-title" class="scene-title">VR 全景</div>
+    <div class="topbar-actions">
+      <button id="btn-scenes" class="btn-primary" title="场景列表 (S)">场景列表</button>
+      <button id="btn-reset" class="btn-secondary" title="重置视角 (R)">重置视角</button>
+    </div>
+  </div>
+
+  <!-- 全景图容器 -->
+  <div id="viewer" class="viewer"></div>
+
+  <!-- 加载中 -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <div>加载中...</div>
+  </div>
+
+  <!-- 错误提示 -->
+  <div id="error" class="error hidden">
+    <div class="error-title">出错了</div>
+    <div id="error-message" class="error-message"></div>
+  </div>
+
+  <!-- PhotoSphere Viewer 库 (4.x UMD, 依赖顺序: three → uevent → psv → markers) -->
+  <link rel="stylesheet" href="/vendor/psv.css" />
+  <script src="/vendor/three.min.js"></script>
+  <script src="/vendor/uevent.min.js"></script>
+  <script src="/vendor/psv.js"></script>
+  <!-- 修复: markers.js 是独立 UMD,加载时会用 { MarkersPlugin } 直接覆盖 window.PhotoSphereViewer,
+       导致 psv.js 之前挂的 Viewer/EquirectangularAdapter/DEFAULTS 全部丢失。
+       先把 psv 的导出备份到 window.__psvBackup,markers 加载后再合并回去。-->
+  <script>
+    (function () {
+      if (window.PhotoSphereViewer) {
+        window.__psvBackup = Object.assign({}, window.PhotoSphereViewer);
+      } else {
+        console.warn('[psv-fix] window.PhotoSphereViewer is empty after psv.js loaded — check uevent/three load order');
+      }
+    })();
+  </script>
+  <script src="/vendor/markers.js"></script>
+  <script>
+    (function () {
+      if (window.__psvBackup) {
+        window.PhotoSphereViewer = Object.assign({}, window.__psvBackup, window.PhotoSphereViewer || {});
+        delete window.__psvBackup;
+      }
+    })();
+  </script>
+  <script src="/js/viewer.js"></script>
+</body>
+</html>
